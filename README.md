@@ -29,6 +29,15 @@ All three share the same conversation underneath.
 - A pinned card shows the agreed time to talk.
 - Reading help: bigger text, high contrast, read aloud. Dark mode follows the system.
 
+## Features added
+
+- Bottom tabs on every screen: Home, Messages and Profile.
+- Profile: set your own name, see your circle, a check-in reminder (student), and reading settings that are saved on the device.
+- My week: a 7-day row of check-in moods for the student, and for the parent (only check-ins shared with them).
+- Tonight's question (parent): a new conversation starter each day, which can also be sent to the student.
+- Stickers: parents and teachers can send praise like ⭐ Hard worker or 💛 Kind. Students collect them on their home screen.
+- Class news (teacher): one note to every family at once.
+
 ## How the code is laid out
 
 Everything is in `index.html`: CSS, then HTML, then one script.

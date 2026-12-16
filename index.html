@@ -60,6 +60,7 @@ main{max-width:760px;margin:0 auto;padding:1rem 1rem 2rem}
 .welcome-note{margin-top:1.4rem;color:var(--soft);font-size:.95rem}
 </style>
 <main id="app" tabindex="-1"></main>
+<nav id="tabbar" aria-label="Main" hidden></nav>
 <style>
 .top{display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem}
 .top .faces{display:flex}.top .face{border:3px solid var(--bg);margin-left:-.6rem}.top .face:first-child{margin-left:0}
@@ -121,7 +122,7 @@ body.hc .cheer{color:#000}
 .chip.warn{background:#fde7d9;color:#7a2e0b;border-color:#f3b48f}.chip.new{background:var(--sun);color:var(--sunink);border-color:var(--sun)}
 body.hc .chip.warn{background:#000;color:#ffb38a;border-color:#ffb38a}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.8rem 0}
-.stats div{min-width:0;overflow-wrap:anywhere;font-size:.85rem;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.5rem .7rem}.stats b{display:block;font-size:1.4rem}
+.stats div{min-width:0;overflow-wrap:normal;hyphens:auto;font-size:.85rem;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.5rem .7rem}.stats b{display:block;font-size:1.4rem}
 @media (prefers-color-scheme:light){
  body.r-maya:not(.hc){--bg:#f5f2ff;--mine:#e8e1ff;--green:#5b3fd6;--line:#d9d0f5;--s:#5b3fd6}
  body.r-kim:not(.hc){--bg:#f0f3f8;--mine:#dde7f6;--green:#2f5fa8;--line:#cfd8e6}}
@@ -169,6 +170,37 @@ body.hc .banner,body.hc .tile{background:#000;border:3px solid #fff}
 .check{background:var(--card)}
 .feel button{border-bottom-width:5px;font-size:1.05rem}
 .to label{color:var(--soft);font-size:.85rem}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:center;gap:.3rem;background:var(--card);box-shadow:0 -1px 0 var(--line);padding:.35rem .5rem calc(.35rem + env(safe-area-inset-bottom))}
+#tabbar[hidden]{display:none}
+#tabbar button{flex:1;max-width:9rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;border:0;border-radius:16px;background:none;min-height:56px;padding:.3rem;font-size:.85rem;color:var(--soft);position:relative}
+#tabbar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#tabbar [aria-current=page]{color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}
+body.hc #tabbar [aria-current=page]{outline:2px solid #fff}
+.nb{position:absolute;top:2px;right:calc(50% - 26px);background:#c2410c;color:#fff;font-style:normal;font-size:.72rem;font-weight:700;border-radius:999px;padding:0 .4rem;line-height:1.4}
+body.has-tabs main{padding-bottom:6rem}
+body.has-tabs .composer{bottom:72px}
+body.has-tabs .toast{bottom:5.5rem}
+body.has-tabs .foot{padding-bottom:6rem}
+.prof{display:flex;align-items:center;gap:1rem}
+.face.big{width:4.2rem;height:4.2rem;font-size:1.8rem;border:3px solid rgba(255,255,255,.7);flex:none}
+.prof h1{font-size:1.7rem}
+#pname{flex:1;min-width:0;font:inherit;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:.55rem .8rem;background:var(--card);color:var(--ink)}
+.week{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;padding:0;margin:.4rem 0 .5rem}
+.wd{display:flex;flex-direction:column;align-items:center;gap:.2rem;background:var(--bg);border-radius:14px;padding:.45rem 0}
+.wd .em{font-size:1.35rem;line-height:1.2;color:var(--soft)}.wd .dn{font-size:.8rem;color:var(--soft);font-weight:700}
+.f-good{background:#e2f6e9}.f-okay{background:#fff4cf}.f-stressed{background:#ffe6dc}.f-talk{background:#e3ecff}
+.f-good .dn,.f-okay .dn,.f-stressed .dn,.f-talk .dn{color:#33433f}
+body.hc .wd{background:#000;border:2px solid #fff}body.hc .wd .dn{color:#fff}
+.shelf{display:flex;flex-wrap:wrap;gap:.5rem}
+.stk{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--sun);color:var(--sunink);border-radius:18px;padding:.6rem .8rem;font-weight:700;min-width:6.5rem}
+.stk span{font-size:1.8rem}.stk small{font-weight:400;font-size:.78rem}
+body.hc .stk{background:#000;color:#fff;border:2px solid #fff}
+.bigstk{font-size:1.3rem;font-weight:700}.bigstk span{font-size:2rem}
+.qcard{background:#e3ecff;border-color:#a9c1f2;color:#0f2a5c}.qcard h2,.qcard .meta{color:#0f2a5c}
+.q{font-family:'Fredoka','Atkinson Hyperlegible',sans-serif;font-size:1.35rem;font-weight:500;margin:.3rem 0 .4rem}
+body.hc .qcard{background:#000;color:#fff;border-color:#fff}body.hc .qcard h2,body.hc .qcard .meta{color:#fff}
+.row2{display:flex;flex-wrap:wrap;gap:.5rem}
+#news{width:100%}
 #aud{font:inherit;font-size:.95rem;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:999px;padding:.4rem .9rem;min-height:40px}
 .composer .quick button{min-height:36px;font-size:.85rem;padding:.15rem .75rem}
 .feel [data-feel=good]{background:#e2f6e9;border-color:#a9dcbc}.feel [data-feel=okay]{background:#fff4cf;border-color:#f1d77d}
@@ -194,21 +226,32 @@ textarea{border-bottom-width:4px}
 const P={maya:{n:'Student',r:'Student',c:'s',call:'Student'},nadia:{n:'Parent',r:"Parent",c:'f',call:'Parent'},kim:{n:'Teacher',r:'Teacher',c:'t',call:'Teacher'}};
 const STARTERS={good:['Share something good',{maya:"I'm proud that ",nadia:'Something good at home: ',kim:'Something your child did well today: '}],ask:['Ask a question',{maya:'Can I ask about ',nadia:'I have a question about ',kim:'Quick question for you: '}],talk:['Find a time to talk']};
 const FEEL={good:['😊','Good'],okay:['😐','Okay'],stressed:['😟','Stressed'],talk:['🙋','I want to talk']};
+const STICK={star:['⭐','Hard worker'],heart:['💛','Kind'],rocket:['🚀','Big improvement'],art:['🎨','Creative'],team:['🤝','Great teammate']};
+const QS=['What made you laugh today?','What was the hardest part of today?','Who did you sit with at lunch?','What’s something you learned that surprised you?','If you could redo one part of today, what would it be?','What are you looking forward to this week?','Who was kind to you today?','What’s one thing you want help with?'];
 const QUICK=['Thank you!','Sounds good','Tell me more?'];
 const H=3600e3,now=Date.now();
 const fresh=()=>({msgs:[
  {id:1,by:'kim',kind:'good',text:'Today they helped a new classmate find their way around. Kind and patient!',at:now-22*H,thanks:['nadia'],ok:[]},
  {id:2,by:'nadia',kind:'ask',text:'Thank you! Is there anything we can practice at home this week?',at:now-21*H,thanks:[],ok:[]},
+ {id:11,by:'maya',kind:'check',feel:'good',text:'',at:now-6*24*H,thanks:[],ok:[]},
+ {id:12,by:'maya',kind:'check',feel:'okay',text:'',at:now-5*24*H,thanks:[],ok:[]},
+ {id:13,by:'maya',kind:'check',feel:'good',text:'Fun science lab',at:now-4*24*H,thanks:[],ok:[]},
+ {id:14,by:'maya',kind:'check',feel:'okay',text:'',at:now-3*24*H,thanks:[],ok:[]},
+ {id:15,by:'kim',kind:'news',text:'Science fair is next Friday! Students can bring their posters any day this week.',at:now-2*24*H,thanks:[],ok:[]},
+ {id:16,by:'kim',kind:'sticker',sticker:'star',text:'',at:now-2*24*H+H,thanks:['maya'],ok:[]},
  {id:5,by:'maya',kind:'check',feel:'stressed',text:'Worried about the math test',to:['kim'],at:now-20*H,thanks:[],ok:[]},
  {id:3,by:'kim',kind:'note',text:'Reading out loud for 10 minutes is perfect. Any book they like.',at:now-3*H,thanks:[],ok:[]},
  {id:4,by:'maya',kind:'good',text:'I finished my volcano poster! Can I show everyone on Friday?',at:now-1*H,thanks:[],ok:[]}],
  seen:{maya:now,nadia:now-5*H,kim:now-20*H},drafts:{},role:null,others:[['Jordan',0],['Aisha',2],['Leo',1]]});
-const KEY='porch-v3';let S=fresh();
+const KEY='porch-v4';let S=fresh();
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.msgs&&d.seen)S=d}catch(e){}
+const DEF={maya:'Student',nadia:'Parent',kim:'Teacher'};
+const applyNames=()=>{S.names=S.names||{};for(const id in P)P[id].n=(S.names[id]||'').trim()||DEF[id]};
+const applyPrefs=()=>{S.prefs=S.prefs||{};document.documentElement.classList.toggle('big',!!S.prefs.big);document.body.classList.toggle('hc',!!S.prefs.hc);$('#bBig')?.setAttribute('aria-pressed',!!S.prefs.big);$('#bHc')?.setAttribute('aria-pressed',!!S.prefs.hc)};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let aud='all',feelPick=null,view='welcome',me=S.role,starter=null,filter='all',newFrom=0,tTimer,undoFn=null;
+let qi=new Date().getDate()%8,newsOpen=false,aud='all',feelPick=null,view='welcome',me=S.role,starter=null,filter='all',newFrom=0,tTimer,undoFn=null;
 const face=id=>`<span class="face ${P[id].c}" aria-hidden="true">${P[id].n.replace('Mr. ','')[0]}</span>`;
 const time=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 const day=t=>{const d=new Date(t),n=new Date();const k=x=>x.toDateString();if(k(d)===k(n))return 'Today';n.setDate(n.getDate()-1);if(k(d)===k(n))return 'Yesterday';return d.toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'})};
@@ -216,7 +259,7 @@ const sees=(m,id)=>!m.to||m.by===id||m.to.includes(id);
 const unread=id=>S.msgs.filter(m=>m.by!==id&&sees(m,id)&&m.at>(S.seen[id]||0)).length;
 function toast(msg,undo){$('#toastMsg').textContent=msg;undoFn=undo||null;$('#undo').hidden=!undo;$('#toast').hidden=false;clearTimeout(tTimer);tTimer=setTimeout(()=>{$('#toast').hidden=true;undoFn=null},undo?6000:2500)}
 function speak(t){if(!('speechSynthesis'in window)){toast('Read aloud is not available here');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;speechSynthesis.speak(u)}
-const snip=m=>m.kind==='check'?`Feeling ${FEEL[m.feel][1].toLowerCase()} ${FEEL[m.feel][0]}`:m.kind==='time'?`Can we talk ${m.text}?`:m.text;
+const snip=m=>m.kind==='sticker'?`Sent a sticker: ${STICK[m.sticker][0]} ${STICK[m.sticker][1]}`:m.kind==='news'?`📣 ${m.text}`:m.kind==='check'?`Feeling ${FEEL[m.feel][1].toLowerCase()} ${FEEL[m.feel][0]}`:m.kind==='time'?`Can we talk ${m.text}?`:m.text;
 const vis=id=>S.msgs.filter(m=>sees(m,id));
 const lastBy=(by,id)=>[...vis(id)].reverse().find(m=>m.by===by);
 const newFrom2=(by,id)=>vis(id).filter(m=>m.by===by&&m.at>(S.seen[id]||0)).length;
@@ -240,6 +283,8 @@ welcome(){return `<section class="banner b-welcome"><p class="hi">Welcome to</p>
 mayaHome(){const good=[...vis('maya')].reverse().find(m=>m.by!=='maya'&&m.kind==='good');
  return `<section class="banner c-maya"><p class="hi">Hey there 👋</p><h1>${checkedToday()?"Thanks for checking in":"Let's check in"}</h1></section>
  ${checkedToday()?'<p>You can always change your mind and talk to someone below.</p>':checkCard()}
+ ${week('maya','Your week')}
+ ${(()=>{const st=vis('maya').filter(m=>m.kind==='sticker');return st.length?`<section class="card"><h2>Your stickers</h2><div class="shelf">${st.map(m=>`<span class="stk" title="From ${P[m.by].call}"><span aria-hidden="true">${STICK[m.sticker][0]}</span>${STICK[m.sticker][1]}<small>from ${P[m.by].call}</small></span>`).join('')}</div></section>`:''})()}
  <h2 class="sec">Talk to someone</h2><p class="meta">Only the person you pick will see it.</p>
  <div class="stack">${['nadia','kim'].map(id=>{const l=lastBy(id,'maya'),n=newFrom2(id,'maya');return `<button class="person" data-dm="${id}">${face(id)}<span><b>${P[id].call}</b><small>${l?esc(snip(l)):'Say hi'}</small></span>${n?`<span class="badge">${n} new</span>`:''}</button>`}).join('')}</div>
  <button class="big main" data-win>Share something I'm proud of</button>
@@ -249,8 +294,11 @@ nadiaHome(){const chk=[...vis('nadia')].reverse().find(m=>m.kind==='check'&&m.by
  return `<section class="banner c-nadia"><p class="hi">${greet()}</p><h1>Here’s how your child is doing</h1></section>
  ${pinHtml()}
  <section class="card"><div class="item">${face('maya')}<div><b>How your child feels</b><p>${chk?`<span class="feelbig" aria-hidden="true">${FEEL[chk.feel][0]}</span> ${FEEL[chk.feel][1]} · ${day(chk.at)}${chk.text?`<br>“${esc(chk.text)}”`:''}`:'Your child hasn\'t shared a check-in with you lately.'}</p></div></div>
+ ${(()=>{const nw=[...vis('nadia')].reverse().find(m=>m.kind==='news');return nw?`<div class="item"><span class="face t" aria-hidden="true">📣</span><div><b>Class news</b><p>${esc(nw.text)}</p></div></div>`:''})()}
  <div class="item">${face('kim')}<div><b>Latest from Teacher</b><p>${k?esc(snip(k)):'Nothing new.'}</p></div></div></section>
  ${chk&&(chk.feel==='stressed'||chk.feel==='talk')?'<p class="meta">Tip: ask an open question, like "What was the hardest part of today?"</p>':''}
+ ${week('nadia','Their week')}
+ <section class="card qcard"><h2>Tonight’s question</h2><p class="q">“${QS[qi]}”</p><p class="meta">Ask it at dinner or in the car. It beats “How was school?”</p><div class="row2"><button data-nextq>Another question</button><button data-sendq>Send it to Student</button></div></section>
  <div class="stack"><button class="big main" data-dm="maya">Message Student</button><button class="big" data-dm="kim">Message Teacher</button><button class="big" data-talk>Find a time to talk</button></div>
  <button class="link" data-go="circle">See all messages${n?` (${n} new)`:''}</button>`},
 classlist(){const v=vis('kim');const needs=v.filter(m=>m.by!=='kim'&&((m.kind==='check'&&(m.feel==='stressed'||m.feel==='talk'))||((m.kind==='ask'||(m.to&&m.kind!=='check'))&&!v.some(x=>x.by==='kim'&&x.at>m.at))||(m.kind==='time'&&!m.ok.includes('kim'))));
@@ -258,19 +306,33 @@ classlist(){const v=vis('kim');const needs=v.filter(m=>m.by!=='kim'&&((m.kind===
  return `<section class="banner c-kim"><p class="hi">${greet()}</p><h1>Your class</h1></section>
  <div class="stats"><div><b>${needs.length}</b>Need you</div><div><b>${n}</b>New messages</div><div><b>4</b>Families</div></div>
  ${needs.length?`<section class="card needs"><h2>Needs you today</h2>${needs.map(m=>`<div class="item">${face(m.by)}<div style="flex:1"><b>${P[m.by].n}</b> <span class="meta">${m.kind==='check'?'Check-in':m.kind==='ask'?'Question':m.kind==='time'?'Time to talk':'Private message'} · ${day(m.at)}</span><p>${esc(snip(m))}</p></div></div>`).join('')}<button class="main" data-go="circle" style="margin-top:.5rem">Open Student's circle</button></section>`:'<section class="card"><p>Nobody needs you right now. 🎉</p></section>'}
+ <section class="card"><h2>Class news</h2><p class="meta">One note to every family in your class.</p>
+ ${newsOpen?`<label for="news" class="skip">Class news</label><textarea id="news" rows="3" maxlength="400" placeholder="Science fair is next Friday!"></textarea><div class="row2" style="margin-top:.5rem"><button class="main" data-sendnews>Send to all families</button><button data-newsx>Cancel</button></div>`:`<button class="main" data-newsopen>Write class news</button>`}</section>
  <h2 class="sec">All students</h2><div class="rows">
  <button data-go="circle">${face('maya')}<span>Student<small>With Parent</small></span>${needs.length?'<span class="chip warn">Needs you</span>':n?`<span class="chip new">${n} new</span>`:'<span class="chip">All good</span>'}</button>
  ${S.others.map(([nm,k])=>`<button data-other="${nm}"><span class="face s" aria-hidden="true">${nm[0]}</span><span>${nm}<small>With family</small></span>${k?`<span class="chip new">${k} new</span>`:'<span class="chip">All good</span>'}</button>`).join('')}</div>
  <p class="meta" style="margin-top:.8rem">In this demo, only the first student’s circle opens.</p>`},
+profile(){const mine=vis(me).filter(m=>m.by===me).length;
+ const stat=me==='maya'?[[vis('maya').filter(m=>m.kind==='check'&&m.by==='maya'&&Date.now()-m.at<7*864e5).length,'Check-ins this week'.replace(' this week','')],[vis('maya').filter(m=>m.kind==='sticker').length,'Stickers'],[mine,'Sent']]
+  :me==='nadia'?[[mine,'Sent'],[vis('nadia').filter(m=>m.kind==='good'&&m.by!=='nadia').length,'Good news'],[1,'Child']]
+  :[[4,'Students'],[mine,'Sent'],[vis('kim').filter(m=>m.kind==='sticker'&&m.by==='kim').length,'Stickers given'.split(' ')[0]]];
+ return `<section class="banner c-${me} prof"><span class="face big ${P[me].c}" aria-hidden="true">${P[me].n[0]}</span><div><h1>${esc(P[me].n)}</h1><p>${ROLE[me][0]}</p></div></section>
+ <div class="stats">${stat.map(([n,l])=>`<div><b>${n}</b>${l}</div>`).join('')}</div>
+ <section class="card"><h2>Your name</h2><p class="meta">Shown to your circle. Leave it empty to just show “${DEF[me]}”.</p>
+  <div class="row2" style="margin-top:.4rem"><label for="pname" class="skip">Your name</label><input id="pname" maxlength="30" value="${esc(S.names?.[me]||'')}" placeholder="${DEF[me]}"><button class="main" data-savename>Save</button></div></section>
+ <section class="card"><h2>${me==='kim'?'Your class':'Your circle'}</h2>${Object.keys(P).map(id=>`<div class="item">${face(id)}<div><b>${esc(P[id].n)}${id===me?' (you)':''}</b><p class="meta">${ROLE[id][0]}</p></div></div>`).join('')}</section>
+ ${me==='maya'?`<section class="card"><h2>Check-in reminder</h2><p class="meta">A gentle nudge to check in each day.</p><div class="row2" style="margin-top:.4rem">${['Off','3:30 pm','7:00 pm','9:00 pm'].map(t=>`<button data-remind="${t}" aria-pressed="${(S.prefs.remind||'Off')===t}">${t}</button>`).join('')}</div><p class="meta" style="margin-top:.4rem">Reminders start once Porch has real accounts.</p></section>`:''}
+ <section class="card"><h2>Reading</h2><div class="row2"><button data-pref="big" aria-pressed="${!!S.prefs.big}">Bigger text</button><button data-pref="hc" aria-pressed="${!!S.prefs.hc}">High contrast</button></div><p class="meta" style="margin-top:.4rem">Saved on this device. Dark mode follows your phone.</p></section>
+ <div class="stack"><button class="big" data-go="welcome">Switch role</button><button class="big" data-reset>Restart demo</button></div>`},
 circle(){
  const pin=pinHtml();
- const list=S.msgs.filter(m=>sees(m,me)&&(filter==='all'||m.kind===filter));
+ const list=S.msgs.filter(m=>sees(m,me)&&(filter==='all'||m.kind===filter||(filter==='good'&&(m.kind==='sticker'||m.kind==='news'))));
  let lastDay='',shownNew=false;
  const items=list.map(m=>{let pre='';const d=day(m.at);if(d!==lastDay){pre+=`<div class="day">${d}</div>`;lastDay=d}
   if(!shownNew&&newFrom&&m.by!==me&&m.at>newFrom){pre+=`<div class="new">New</div>`;shownNew=true}
   const mine=m.by===me,got=m.thanks.includes(me);
-  const tag=m.kind==='check'?'<span class="tag">Check-in</span>':m.kind==='good'?'<span class="tag good">Good news</span>':m.kind==='ask'?'<span class="tag">Question</span>':m.kind==='time'?'<span class="tag">Time to talk</span>':'';
-  const body=m.kind==='check'?(mine?`I'm feeling <b>${FEEL[m.feel][1].toLowerCase()}</b> ${FEEL[m.feel][0]}`:`They’re feeling <b>${FEEL[m.feel][1].toLowerCase()}</b> ${FEEL[m.feel][0]}`)+(m.text?`<br>${esc(m.text)}`:''):m.kind==='time'?`Can we talk on <b>${esc(m.text)}</b>?`:esc(m.text);
+  const tag=m.kind==='news'?'<span class="tag good">📣 Class news</span>':m.kind==='sticker'?'<span class="tag good">Sticker</span>':m.kind==='check'?'<span class="tag">Check-in</span>':m.kind==='good'?'<span class="tag good">Good news</span>':m.kind==='ask'?'<span class="tag">Question</span>':m.kind==='time'?'<span class="tag">Time to talk</span>':'';
+  const body=m.kind==='sticker'?`<span class="bigstk"><span aria-hidden="true">${STICK[m.sticker][0]}</span> ${STICK[m.sticker][1]}</span>`:m.kind==='check'?(mine?`I'm feeling <b>${FEEL[m.feel][1].toLowerCase()}</b> ${FEEL[m.feel][0]}`:`They’re feeling <b>${FEEL[m.feel][1].toLowerCase()}</b> ${FEEL[m.feel][0]}`)+(m.text?`<br>${esc(m.text)}`:''):m.kind==='time'?`Can we talk on <b>${esc(m.text)}</b>?`:esc(m.text);
   const acts=[];
   if(m.kind==='time'){if(m.ok.length)acts.push(`<span class="meta">Works for ${m.ok.map(i=>P[i].n).join(', ')}</span>`);if(!mine&&!m.ok.includes(me))acts.push(`<button class="main thx" data-ok="${m.id}">That works for me</button>`)}
   else if(mine){if(m.thanks.length)acts.push(`<span class="meta">💚 ${m.thanks.map(i=>P[i].n).join(', ')}</span>`)}
@@ -280,10 +342,10 @@ circle(){
   if(mine)acts.push(`<button class="link" data-del="${m.id}">Delete</button>`);
   return pre+`<article class="msg ${mine?'mine':''}">${face(m.by)}<div class="bub ${m.kind==='check'?'cbub':''}"><span class="name">${mine?'You':P[m.by].n}</span> <span class="meta">${time(m.at)}</span>${tag}${m.to?`<span class="lock">🔒 Only ${[m.by,...m.to].filter(i=>i!==me).map(i=>P[i].call).join(' and ')} ${mine?'can':'and you'} see this</span>`.replace(' and you see',' and you can see'):''}<div class="text">${body}</div><div class="acts">${acts.join('')}</div></div></article>`}).join('');
  const vis=S.msgs.filter(m=>sees(m,me));const last=vis[vis.length-1];const showQuick=last&&last.by!==me&&last.kind!=='time'&&last.kind!=='check'&&starter!=='talk';
- const comp=starter==='talk'
+ const comp=starter==='sticker'?`<h2>Send Student a sticker</h2><p class="meta">It shows up on their home screen.</p><div class="times">${Object.entries(STICK).map(([k,[e,n]])=>`<button data-stick="${k}"><span aria-hidden="true">${e}</span> ${n}</button>`).join('')}</div><button data-starter="sticker">Cancel</button>`:starter==='talk'
   ?`<h2>When can you talk?</h2><p class="meta">Pick a time. ${others()} can say if it works.</p><div class="times">${['Tue 4:00 pm','Wed 6:30 pm','Thu 8:00 am','Sat 11:00 am'].map(t=>`<button data-time="${t}">${t}</button>`).join('')}</div><button data-starter="talk">Cancel</button>`
   :`${showQuick?`<div class="quick"><span>Quick reply:</span>${QUICK.map(q=>`<button data-quick="${q}">${q}</button>`).join('')}</div>`:''}
-   <div class="quick">${Object.entries(STARTERS).map(([k,s])=>`<button data-starter="${k}" aria-pressed="${starter===k}">${s[0]}</button>`).join('')}</div>
+   <div class="quick">${Object.entries(STARTERS).map(([k,s])=>`<button data-starter="${k}" aria-pressed="${starter===k}">${s[0]}</button>`).join('')}${me!=='maya'?`<button data-starter="sticker">Send a sticker</button>`:''}</div>
    <div class="to"><label for="aud">Send to</label><select id="aud">${['all',...Object.keys(P).filter(i=>i!==me)].map(k=>`<option value="${k}" ${aud===k?'selected':''}>${k==='all'?'Everyone in the circle':'Only '+P[k].call+' 🔒'}</option>`).join('')}</select></div>
    <div class="row"><label for="t" class="skip">Message to ${others()}</label><textarea id="t" rows="1" maxlength="500" placeholder="Write to ${aud==='all'?others():P[aud].call+' only'}">${esc(S.drafts[me]||'')}</textarea><button class="main" id="send">Send</button></div>
    <div class="hint"><span>Enter sends · Shift+Enter for a new line</span><span id="count"></span></div>`;
@@ -295,6 +357,11 @@ circle(){
  <div class="msgs" aria-live="polite">${items||'<p class="empty">Nothing here yet.</p>'}</div>
  <section class="composer" aria-label="Write to the circle">${comp}</section>`}
 };
+function week(id,label){const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+ const cs=vis(id).filter(m=>m.kind==='check'&&m.by==='maya');
+ const cells=days.map(d=>{const c=[...cs].reverse().find(m=>new Date(m.at).toDateString()===d.toDateString());const dn=d.toLocaleDateString([],{weekday:'short'});
+  return `<li class="wd ${c?'f-'+c.feel:''}"><span class="em" aria-hidden="true">${c?FEEL[c.feel][0]:'·'}</span><span class="dn">${dn[0]}</span><span class="skip">${d.toLocaleDateString([],{weekday:'long'})}: ${c?FEEL[c.feel][1]:'no check-in'}</span></li>`}).join('');
+ return `<section class="card"><h2>${label}</h2><ul class="week">${cells}</ul><p class="meta">Only check-ins shared with ${id==='maya'?'someone':'you'} show here.</p></section>`}
 function checkCard(){return `<section class="check" aria-label="Daily check-in"><h2>How are you feeling today?</h2><p class="meta">You choose who sees it. Skip it if you want.</p>
  <div class="feel">${Object.entries(FEEL).map(([k,[e,n]])=>`<button data-feel="${k}" aria-pressed="${feelPick===k}"><span aria-hidden="true">${e}</span> ${n}</button>`).join('')}</div>
  ${feelPick?`<label for="why" class="meta">Want to say why? (optional)</label><textarea id="why" rows="1" maxlength="200" style="margin:.3rem 0 .5rem"></textarea>
@@ -304,6 +371,10 @@ function render(focus){
  document.body.classList.remove('r-maya','r-nadia','r-kim');if(me&&view!=='welcome')document.body.classList.add('r-'+me);
  $('#whoami').innerHTML=me&&view!=='welcome'?`<button data-go="welcome" aria-label="Switch person, now ${P[me].n}">${P[me].n} ▾</button>`:'';
  $('#app').innerHTML=V[view]();grow();
+ const tb=$('#tabbar'),on=me&&view!=='welcome';tb.hidden=!on;document.body.classList.toggle('has-tabs',!!on);
+ if(on){const u=unread(me),cur=view==='circle'?'circle':view==='profile'?'profile':'home';
+  tb.innerHTML=[['home','Home','<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/>'],['circle','Messages','<path d="M4 5h16v11H9l-5 4z"/>'],['profile','Profile','<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>']].map(([k,n,svg])=>
+  `<button ${k==='home'?'data-home':`data-go="${k}"`} ${cur===k?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg><span>${n}</span>${k==='circle'&&u&&cur!=='circle'?`<i class="nb" aria-label="${u} new">${u}</i>`:''}</button>`).join('')}
  if(focus){$('#app').focus({preventScroll:true});if(view==='circle'){const n=$('.new');(n||$('.composer')).scrollIntoView({block:n?'center':'end'})}else scrollTo(0,0)}
 }
 function enter(){newFrom=S.seen[me]||0;S.seen[me]=Date.now();save()}
@@ -319,11 +390,11 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset,id=b.id;
  if(id==='undo'){if(undoFn){const f=undoFn;undoFn=null;f()}return}
  if(id==='bHelp'){const h=$('#help');h.hidden=!h.hidden;b.setAttribute('aria-expanded',!h.hidden);return}
- if(id==='bBig'){b.setAttribute('aria-pressed',document.documentElement.classList.toggle('big'));grow();return}
- if(id==='bHc'){b.setAttribute('aria-pressed',document.body.classList.toggle('hc'));return}
+ if(id==='bBig'||d.pref==='big'){S.prefs=S.prefs||{};S.prefs.big=!S.prefs.big;save();applyPrefs();render();grow();return}
+ if(id==='bHc'||d.pref==='hc'){S.prefs=S.prefs||{};S.prefs.hc=!S.prefs.hc;save();applyPrefs();render();return}
  if(id==='bRead'){speak($('#app').innerText);return}
  if(id==='bStop'){if('speechSynthesis'in window)speechSynthesis.cancel();return}
- if(id==='reset'){S=fresh();save();view='welcome';me=null;starter=null;filter='all';render(true);toast('Demo restarted');return}
+ if(id==='reset'||d.reset!==undefined){S=fresh();save();applyNames();applyPrefs();view='welcome';me=null;starter=null;filter='all';render(true);toast('Demo restarted');return}
  if(d.go){if(d.go==='circle')enter();view=d.go;starter=null;filter='all';render(true);return}
  if(d.me){me=d.me;aud='all';feelPick=null;S.role=me;save();view=HOME[me];starter=null;filter='all';render(true);return}
  if(d.other){toast(`${d.other}'s circle isn't in this demo`);return}
@@ -336,15 +407,24 @@ document.addEventListener('click',e=>{
  if(d.share){post({kind:'check',feel:feelPick,text:$('#why').value.trim(),...(d.share==='all'?{}:{to:[d.share]})});feelPick=null;return}
  if(d.reply){aud=d.reply;render();$('#t').focus();return}
  if(d.filter){filter=d.filter;render();$(`[data-filter="${filter}"]`).focus();return}
- if(d.starter){starter=starter===d.starter?null:d.starter;if(starter&&starter!=='talk'&&!(S.drafts[me]||'').trim())S.drafts[me]=STARTERS[starter][1][me];save();render();const t=$('#t');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}else $('[data-time]').focus();return}
+ if(d.starter){starter=starter===d.starter?null:d.starter;if(starter&&STARTERS[starter]&&STARTERS[starter][1]&&!(S.drafts[me]||'').trim())S.drafts[me]=STARTERS[starter][1][me];save();render();const t=$('#t');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}else $('[data-time],[data-stick]')?.focus();return}
  if(id==='send'){send();return}
  if(d.quick){post({kind:'note',text:d.quick});return}
  if(d.time){starter=null;post({kind:'time',text:d.time});return}
+ if(d.savename!==undefined){S.names=S.names||{};S.names[me]=$('#pname').value.trim();save();applyNames();render();toast('Name saved');return}
+ if(d.remind){S.prefs.remind=d.remind;save();render();$(`[data-remind="${d.remind}"]`).focus();toast(d.remind==='Off'?'Reminder off':'Reminder set for '+d.remind);return}
+ if(d.stick){starter=null;post({kind:'sticker',sticker:d.stick,text:''});return}
+ if(d.nextq!==undefined){qi=(qi+1)%QS.length;render();$('[data-nextq]').focus();return}
+ if(d.sendq!==undefined){post({kind:'ask',text:QS[qi],to:['maya']});toast('Sent to Student only');return}
+ if(d.newsopen!==undefined){newsOpen=true;render();$('#news').focus();return}
+ if(d.newsx!==undefined){newsOpen=false;render();return}
+ if(d.sendnews!==undefined){const t=$('#news').value.trim();if(!t){toast('Write the news first');$('#news').focus();return}newsOpen=false;post({kind:'news',text:t});toast('Sent to all families');return}
  if(d.ok){const m=S.msgs.find(x=>x.id==d.ok);m.ok.push(me);save();render();toast('You said that time works');return}
  if(d.thanks){const m=S.msgs.find(x=>x.id==d.thanks);m.thanks=m.thanks.includes(me)?m.thanks.filter(x=>x!==me):[...m.thanks,me];save();render();$(`[data-thanks="${d.thanks}"]`)?.focus();return}
  if(d.listen){const m=S.msgs.find(x=>x.id==d.listen);speak(`${P[m.by].n} said: ${m.kind==='time'?'Can we talk on '+m.text:m.text}`);return}
  if(d.del){const i=S.msgs.findIndex(x=>x.id==d.del),m=S.msgs[i];S.msgs.splice(i,1);save();render();toast('Message deleted',()=>{S.msgs.splice(i,0,m);save();render();toast('Message restored')});return}
 });
+applyNames();applyPrefs();
 render();
 </script>
 </body>
