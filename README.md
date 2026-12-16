@@ -51,3 +51,9 @@ Everything is in `index.html`: CSS, then HTML, then one script.
 
 `pip install playwright && playwright install chromium`, then `python3 test_porch.py`.
 It runs the full flow on phone and desktop widths and checks the privacy rule.
+
+## Screenshots
+
+| Welcome | Student | Parent | Teacher |
+|---|---|---|---|
+| ![](screenshots/welcome.png) | ![](screenshots/student.png) | ![](screenshots/parent.png) | ![](screenshots/teacher.png) |
